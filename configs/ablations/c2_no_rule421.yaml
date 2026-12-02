@@ -1,0 +1,6 @@
+# C2(c): no 4-2-1 rule hinge (count head still trained)
+base: ../stage2_joint.yaml
+loss:
+  lambda_r: 0.0
+train:
+  out_dir: runs/abl_c2_norule

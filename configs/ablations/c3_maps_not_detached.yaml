@@ -1,0 +1,6 @@
+# C3: lesion maps not detached (grading loss also trains the segmentation decoder)
+base: ../stage2_joint.yaml
+model:
+  detach_lesion_maps: false
+train:
+  out_dir: runs/abl_c3_no_detach

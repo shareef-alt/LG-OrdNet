@@ -1,0 +1,6 @@
+# C1(d): quadrants split around the image centre instead of the optic disc - fovea axis
+base: ../stage2_joint.yaml
+model:
+  quadrants: image
+train:
+  out_dir: runs/abl_c1_imagequad

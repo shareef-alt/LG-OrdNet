@@ -1,0 +1,10 @@
+base: base.yaml
+stage: 2
+model:
+  detach_lesion_maps: true   # grading loss does not back-propagate into the lesion maps (final model)
+data:
+  datasets: [ddr, idrid, fgadr, eophtha, aptos, eyepacs, deepdrid]
+train:
+  epochs: 40
+  init_from: runs/stage1_seg/best.pt
+  out_dir: runs/stage2_detach

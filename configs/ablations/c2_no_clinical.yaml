@@ -1,0 +1,6 @@
+# C2(b): CORN without the clinical-consistency loss
+base: ../stage2_joint.yaml
+loss:
+  lambda_c: 0.0
+train:
+  out_dir: runs/abl_c2_noclin

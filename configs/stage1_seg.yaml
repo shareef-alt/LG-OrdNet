@@ -1,0 +1,11 @@
+base: base.yaml
+stage: 1
+data:
+  crop: 512                  # lesion-biased 512 crops from the 1024 image
+  datasets: [ddr, idrid, fgadr, eophtha, fives]
+  samples_per_epoch: 3000
+train:
+  epochs: 60
+  batch_size: 4
+  accum_steps: 1
+  out_dir: runs/stage1_seg

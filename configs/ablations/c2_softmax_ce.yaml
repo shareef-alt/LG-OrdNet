@@ -1,0 +1,6 @@
+# C2(a): softmax cross-entropy instead of CORN
+base: ../stage2_joint.yaml
+model:
+  head: softmax
+train:
+  out_dir: runs/abl_c2_softmax

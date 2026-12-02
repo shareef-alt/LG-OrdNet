@@ -1,0 +1,42 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper below."
+title: "LG-OrdNet: anatomy-anchored lesion evidence for diabetic retinopathy grading and referral"
+license: MIT
+authors:
+  - family-names: Shareef
+    given-names: Sk Khaja
+    email: khaja.sk08@gmail.com
+    affiliation: "Koneru Lakshmaiah Education Foundation, Hyderabad, India"
+  - family-names: Peneti
+    given-names: Subhashini
+    affiliation: "MLR Institute of Technology, Hyderabad, India"
+  - family-names: Adudhodla
+    given-names: Mallareddy
+    affiliation: "CVR College of Engineering, Hyderabad, India"
+  - family-names: Vemulapalli
+    given-names: Anitha
+    affiliation: "Koneru Lakshmaiah Education Foundation, Hyderabad, India"
+  - family-names: Bande
+    given-names: Vasavi
+    affiliation: "MVSR Engineering College, Hyderabad, India"
+  - family-names: Satyanarayana
+    given-names: G.
+    affiliation: "MLR Institute of Technology, Hyderabad, India"
+preferred-citation:
+  type: article
+  title: "Anatomy-anchored lesion evidence for interpretable diabetic retinopathy grading and uncertainty-based referral: a multi-dataset development and external validation study"
+  journal: "BMC Medical Informatics and Decision Making"
+  year: 2026
+  authors:
+    - family-names: Shareef
+      given-names: Sk Khaja
+    - family-names: Peneti
+      given-names: Subhashini
+    - family-names: Adudhodla
+      given-names: Mallareddy
+    - family-names: Vemulapalli
+      given-names: Anitha
+    - family-names: Bande
+      given-names: Vasavi
+    - family-names: Satyanarayana
+      given-names: G.

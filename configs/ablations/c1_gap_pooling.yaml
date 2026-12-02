@@ -1,0 +1,6 @@
+# C1(a): no lesion guidance - global average pooling into the CORN head
+base: ../stage2_joint.yaml
+model:
+  pooling: gap
+train:
+  out_dir: runs/abl_c1_gap

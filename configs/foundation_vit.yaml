@@ -1,0 +1,16 @@
+# LG-OrdNet-F: RETFound-DINOv2 / DINOv2 ViT-L at 518 px. Use with --set stage=... and stage-specific keys,
+# or copy the stage files and replace base: with this file.
+base: base.yaml
+data:
+  size: 518
+model:
+  encoder:
+    type: vit
+    name: vit_large_patch14_dinov2.lvd142m
+    pretrained: true
+    checkpoint: null        # path to RETFound-DINOv2 weights (downloaded from HuggingFace), else DINOv2 weights
+    img_size: 518
+    grad_ckpt: true
+train:
+  batch_size: 4
+  lr_encoder: 5.0e-5

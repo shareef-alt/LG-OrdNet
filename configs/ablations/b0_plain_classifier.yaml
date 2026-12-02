@@ -1,0 +1,14 @@
+# Baseline B0: plain ConvNeXt classifier (ImageNet init, global average pooling, softmax CE), no lesion supervision
+base: ../stage2_joint.yaml
+model:
+  pooling: gap
+  head: softmax
+loss:
+  lambda_s: 0.0
+  lambda_b: 0.0
+  lambda_c: 0.0
+  lambda_n: 0.0
+  lambda_r: 0.0
+train:
+  init_from: null
+  out_dir: runs/abl_b0_plain

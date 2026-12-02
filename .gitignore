@@ -1,0 +1,20 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+# data, caches and outputs are not tracked
+data/*
+!data/README.md
+csv/
+cache/
+runs/
+runs_*/
+results/
+results_*/
+figs/
+*.pt
+*.pth
+*.out
+*.log
+.ipynb_checkpoints/

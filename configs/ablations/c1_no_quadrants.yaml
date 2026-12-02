@@ -1,0 +1,6 @@
+# C1(b): lesion-weighted pooling without quadrants
+base: ../stage2_joint.yaml
+model:
+  pooling: lesion_global
+train:
+  out_dir: runs/abl_c1_noquad

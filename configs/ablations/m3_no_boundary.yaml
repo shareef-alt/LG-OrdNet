@@ -1,0 +1,6 @@
+# Supporting: no boundary head (run stage 1 and 2 with this)
+base: ../stage1_seg.yaml
+model:
+  boundary_head: false
+train:
+  out_dir: runs/abl_m3_noboundary_s1

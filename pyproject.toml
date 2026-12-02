@@ -1,0 +1,12 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lg-ordnet"
+version = "0.1.0"
+description = "LG-OrdNet: lesion-guided ordinal network for diabetic retinopathy grading"
+requires-python = ">=3.9"
+
+[tool.setuptools.packages.find]
+include = ["lg_ordnet*"]

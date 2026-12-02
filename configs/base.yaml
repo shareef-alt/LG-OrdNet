@@ -1,0 +1,52 @@
+# Shared defaults for LG-OrdNet-C (ConvNeXt-Small, 1024 px). Stage files override what they need.
+data:
+  csv: data/master.csv
+  size: 1024
+  num_workers: 8
+  masked_ratio: 0.25        # share of each batch drawn from images with lesion masks (stages 2-3)
+  grade_power: 0.5          # 0.5 = square-root grade balancing
+  samples_per_epoch: 6000
+  val_batch_size: 2
+  val_max_images: 1500      # cap validation cost; remove for final runs
+model:
+  encoder:
+    type: cnn
+    name: convnext_small.fb_in22k
+    pretrained: true
+    grad_ckpt: true
+  dec_ch: [256, 128, 64]
+  boundary_head: true
+  token_dim: 256
+  pooling: lesion_quadrant  # lesion_quadrant | lesion_global | gap   (ablation C1)
+  quadrants: anatomical     # anatomical (optic disc - fovea axis) | image (centre split; ablation C1d)
+  gamma: 2.0
+  rel_layers: 2
+  rel_heads: 4
+  dropout: 0.1
+  detach_lesion_maps: false
+train:
+  batch_size: 2             # per GPU
+  accum_steps: 2            # 3 GPUs x 2 x 2 = effective 12
+  lr_encoder: 1.0e-4
+  lr_heads: 5.0e-4
+  weight_decay: 0.05
+  warmup_epochs: 5
+  amp: bf16                 # bf16 | fp16 | none  (use fp16 on GPUs without bf16, e.g. V100 / T4)
+  clip_grad: 1.0
+  seed: 0
+  val_every: 2
+  print_every: 50
+loss:
+  class_w: [2.0, 1.0, 1.0, 1.0, 0.5, 0.5, 1.0]   # MA, HE, EX, SE, OD, VS, FV (fovea)
+  lambda_b: 0.5
+  lambda_o: 1.0
+  lambda_c: 0.1
+  lambda_n: 0.2             # per-quadrant haemorrhage count loss
+  lambda_r: 0.1             # 4-2-1 rule hinge (severe NPDR)
+  he_per_quadrant: 20       # ICDR: >20 intraretinal haemorrhages in each of 4 quadrants
+  rule_tau: 2.0
+  lambda_u: 1.0
+  rampup_frac: 0.2
+  ema_decay: 0.999
+  conf: 0.9
+  beta: 0.999
